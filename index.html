@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Abaixo-Assinado – Qualidade das Refeições no HU/UEL</title>
+  <meta name="theme-color" content="#0f4c81">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Abaixo-Assinado">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     * { box-sizing: border-box; }
@@ -40,6 +47,50 @@
       opacity: 0.95;
       font-size: 15px;
       font-weight: 500;
+    }
+    .barra-app {
+      background: #0a355c;
+      color: #ffffff;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+    .barra-app-texto {
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .botoes-app {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-app {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+    .btn-app:hover { opacity: 0.92; }
+    .btn-android {
+      background: #22c55e;
+      color: #052e16;
+    }
+    .btn-apple {
+      background: #ffffff;
+      color: #0f4c81;
     }
     .contador-box {
       background: #e6f0fa;
@@ -191,6 +242,55 @@
     }
     .sucesso { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
     .erro { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    /* Modal de instruções iOS / Android */
+    .modal-fundo {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-fundo.ativo {
+      display: flex;
+    }
+    .modal-caixa {
+      background: #ffffff;
+      max-width: 440px;
+      width: 100%;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      position: relative;
+    }
+    .modal-caixa h3 {
+      margin-top: 0;
+      color: #0f4c81;
+      font-size: 18px;
+    }
+    .passo-ios {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    .btn-fechar-modal {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px;
+      background: #0f4c81;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -199,6 +299,20 @@
   <div class="header">
     <h1>Abaixo-Assinado</h1>
     <p>Pela melhoria urgente da qualidade das refeições fornecidas pelo Hospital Universitário de Londrina – HU/UEL</p>
+  </div>
+
+  <div class="barra-app">
+    <div class="barra-app-texto">
+      📲 <span>Instale o App no seu celular para acompanhar e compartilhar:</span>
+    </div>
+    <div class="botoes-app">
+      <button type="button" class="btn-app btn-android" onclick="instalarAndroid()">
+        🤖 App Android
+      </button>
+      <button type="button" class="btn-app btn-apple" onclick="abrirModalApple()">
+        🍎 App Apple (iPhone)
+      </button>
+    </div>
   </div>
 
   <div class="contador-box">
@@ -284,7 +398,65 @@
   </div>
 </div>
 
+<!-- Modal Apple / iOS (Safari) -->
+<div id="modal-apple" class="modal-fundo" onclick="if(event.target===this) fecharModais()">
+  <div class="modal-caixa">
+    <h3>🍎 Instalar no iPhone ou iPad (Safari)</h3>
+    <p style="font-size: 14px; color: #475569; margin-top: 0;">Siga estes 3 passos rápidos no navegador <strong>Safari</strong>:</p>
+    <div class="passo-ios"><strong>1.</strong> Caso tenha aberto pelo WhatsApp, toque no ícone do <strong>Safari</strong> (bússola no canto inferior direito) para abrir no navegador oficial.</div>
+    <div class="passo-ios"><strong>2.</strong> Na barra inferior do Safari, toque no botão <strong>Compartilhar</strong> (quadrado com uma seta apontando para cima ⬆️).</div>
+    <div class="passo-ios"><strong>3.</strong> Role as opções para baixo e toque em <strong>"Adicionar à Tela de Início"</strong> (➕) e depois em <strong>"Adicionar"</strong>.</div>
+    <button type="button" class="btn-fechar-modal" onclick="fecharModais()">Entendi</button>
+  </div>
+</div>
+
+<!-- Modal Dica Android (caso o prompt automático não esteja disponível) -->
+<div id="modal-android" class="modal-fundo" onclick="if(event.target===this) fecharModais()">
+  <div class="modal-caixa">
+    <h3>🤖 Instalar no Android</h3>
+    <p style="font-size: 14px; color: #475569; margin-top: 0;">Se a janela automática de instalação não abriu (comum ao abrir links direto dentro do WhatsApp):</p>
+    <div class="passo-ios"><strong>1.</strong> Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito da tela.</div>
+    <div class="passo-ios"><strong>2.</strong> Se estiver no WhatsApp, toque primeiro em <strong>"Abrir no Chrome"</strong>.</div>
+    <div class="passo-ios"><strong>3.</strong> No Chrome, toque nos <strong>3 pontinhos (⋮)</strong> e selecione <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.</div>
+    <button type="button" class="btn-fechar-modal" onclick="fecharModais()">Entendi</button>
+  </div>
+</div>
+
 <script>
+  // Registro do Service Worker para PWA
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+
+  let promptInstalacaoAndroid = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    promptInstalacaoAndroid = e;
+  });
+
+  async function instalarAndroid() {
+    if (promptInstalacaoAndroid) {
+      promptInstalacaoAndroid.prompt();
+      const { outcome } = await promptInstalacaoAndroid.userChoice;
+      if (outcome === 'accepted') {
+        promptInstalacaoAndroid = null;
+      }
+    } else {
+      document.getElementById('modal-android').classList.add('ativo');
+    }
+  }
+
+  function abrirModalApple() {
+    document.getElementById('modal-apple').classList.add('ativo');
+  }
+
+  function fecharModais() {
+    document.getElementById('modal-apple').classList.remove('ativo');
+    document.getElementById('modal-android').classList.remove('ativo');
+  }
+
   const SUPABASE_URL = 'https://oshhdhlsyauyhkggriic.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_EV1FMt-5Ke73DMtOoEumGQ_vHSm7A1Q';
   const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
