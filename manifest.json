@@ -1,0 +1,18 @@
+{
+  "name": "Abaixo-Assinado HU/UEL",
+  "short_name": "Abaixo-Assinado",
+  "description": "Abaixo-assinado pela melhoria urgente da qualidade das refeições no HU/UEL",
+  "start_url": "/abaixo-assinado/",
+  "scope": "/abaixo-assinado/",
+  "display": "standalone",
+  "background_color": "#f0f4f8",
+  "theme_color": "#0f4c81",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
