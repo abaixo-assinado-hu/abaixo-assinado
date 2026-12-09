@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abaixo-Assinado dos Profissionais do Hospital</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f0f4f8;
+      color: #1e293b;
+      margin: 0;
+      padding: 16px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 640px;
+      margin: 20px auto;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .header {
+      background: #0f4c81;
+      color: #ffffff;
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .header h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+    .header p {
+      margin: 0;
+      opacity: 0.9;
+      font-size: 14px;
+    }
+    .contador-box {
+      background: #e6f0fa;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 16px;
+      text-align: center;
+    }
+    .contador-numero {
+      font-size: 32px;
+      font-weight: 800;
+      color: #0f4c81;
+      display: block;
+      line-height: 1.1;
+    }
+    .contador-label {
+      font-size: 13px;
+      color: #475569;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .conteudo {
+      padding: 24px;
+    }
+    .texto-peticao {
+      background: #f8fafc;
+      border-left: 4px solid #0f4c81;
+      padding: 16px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 24px;
+      font-size: 15px;
+      color: #334155;
+    }
+    .texto-peticao h2 {
+      margin-top: 0;
+      font-size: 17px;
+      color: #0f4c81;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 18px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+      background: #fff;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #0f4c81;
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.15);
+    }
+    button {
+      width: 100%;
+      background: #0f4c81;
+      color: #fff;
+      border: none;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover { background: #0a355c; }
+    button:disabled { background: #94a3b8; cursor: not-allowed; }
+    .aviso-privacidade {
+      font-size: 12px;
+      color: #64748b;
+      text-align: center;
+      margin-top: 14px;
+    }
+    .mensagem {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+    .sucesso { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .erro { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Abaixo-Assinado Institucional</h1>
+    <p>Manifestação dos Trabalhadores do Hospital</p>
+  </div>
+
+  <div class="contador-box">
+    <span class="contador-numero" id="total-assinaturas">...</span>
+    <span class="contador-label">Assinaturas Confirmadas</span>
+  </div>
+
+  <div class="conteudo">
+    <div class="texto-peticao">
+      <h2>À Ouvidoria e Direção do Hospital</h2>
+      <p>Nós, profissionais abaixo-assinados, atuantes nos diversos setores e turnos desta instituição hospitalar, vimos por meio deste documento manifestar nossa solicitação formal para análise e providências cabíveis junto à Ouvidoria.</p>
+    </div>
+
+    <form id="form-assinatura">
+      <label for="nome">Nome Completo *</label>
+      <input type="text" id="nome" required placeholder="Digite seu nome completo sem abreviações">
+
+      <label for="profissao">Profissão / Cargo *</label>
+      <input type="text" id="profissao" required placeholder="Ex: Enfermeiro(a), Técnico(a) de Enfermagem, Médico(a)...">
+
+      <label for="turno">Turno de Trabalho *</label>
+      <select id="turno" required>
+        <option value="" disabled selected>Selecione o seu turno</option>
+        <option value="Manhã">Manhã</option>
+        <option value="Tarde">Tarde</option>
+        <option value="Noite / Plantão Noturno">Noite / Plantão Noturno</option>
+        <option value="Comercial / Administrativo">Comercial / Administrativo</option>
+        <option value="Plantonista (12x36 / 24h)">Plantonista (12x36 / 24h)</option>
+      </select>
+
+      <button type="submit" id="btn-enviar">Assinar Abaixo-Assinado</button>
+    </form>
+
+    <div id="feedback" class="mensagem"></div>
+
+    <p class="aviso-privacidade">
+      🔒 <strong>Sigilo garantido:</strong> Seu nome não ficará visível publicamente nesta página. Apenas o contador geral é exibido e a lista oficial será encaminhada exclusivamente à Ouvidoria.
+    </p>
+  </div>
+</div>
+
+<script>
+  const SUPABASE_URL = 'https://oshhdhlsyauyhkggriic.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_EV1FMt-5Ke73DMtOoEumGQ_vHSm7A1Q';
+  const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  async function atualizarContador() {
+    const { data, error } = await db.rpc('contar_assinaturas');
+    if (!error && data !== null) {
+      document.getElementById('total-assinaturas').textContent = data.toLocaleString('pt-BR');
+    }
+  }
+
+  atualizarContador();
+
+  document.getElementById('form-assinatura').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('btn-enviar');
+    const feedback = document.getElementById('feedback');
+
+    const nome = document.getElementById('nome').value.trim().replace(/\s+/g, ' ');
+    const profissao = document.getElementById('profissao').value.trim();
+    const turno = document.getElementById('turno').value;
+
+    if (nome.split(' ').length < 2) {
+      feedback.className = 'mensagem erro';
+      feedback.textContent = 'Por favor, informe seu nome completo (nome e sobrenome).';
+      feedback.style.display = 'block';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Registrando assinatura...';
+    feedback.style.display = 'none';
+
+    const { error } = await db
+      .from('assinaturas')
+      .insert([{ nome, profissao, turno }]);
+
+    if (error) {
+      feedback.className = 'mensagem erro';
+      if (error.code === '23505') {
+        feedback.textContent = 'Este nome já consta na lista de assinaturas!';
+      } else {
+        feedback.textContent = 'Não foi possível registrar agora. Tente novamente em instantes.';
+      }
+      feedback.style.display = 'block';
+    } else {
+      feedback.className = 'mensagem sucesso';
+      feedback.textContent = '✅ Assinatura registrada com sucesso! Obrigado pela participação.';
+      feedback.style.display = 'block';
+      document.getElementById('form-assinatura').reset();
+      atualizarContador();
+    }
+
+    btn.disabled = false;
+    btn.textContent = 'Assinar Abaixo-Assinado';
+  });
+</script>
+
+</body>
+</html>
