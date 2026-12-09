@@ -423,10 +423,49 @@
 </div>
 
 <script>
+  // Gera ícones PNG dinamicamente para o Chrome Android aceitar a instalação nativa com 1 clique
+  (function gerarManifestComPNG() {
+    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="96" fill="#0f4c81"/>
+      <rect x="116" y="96" width="280" height="320" rx="24" fill="#ffffff"/>
+      <rect x="156" y="156" width="200" height="24" rx="12" fill="#0f4c81"/>
+      <rect x="156" y="212" width="200" height="20" rx="10" fill="#94a3b8"/>
+      <rect x="156" y="260" width="150" height="20" rx="10" fill="#94a3b8"/>
+      <path d="M164 344 l28 28 l56 -56" fill="none" stroke="#16a34a" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`;
+    const img = new Image();
+    img.onload = () => {
+      const criarPNG = (tamanho) => {
+        const c = document.createElement('canvas');
+        c.width = tamanho;
+        c.height = tamanho;
+        c.getContext('2d').drawImage(img, 0, 0, tamanho, tamanho);
+        return c.toDataURL('image/png');
+      };
+      const manifestDinamico = {
+        name: "Abaixo-Assinado HU/UEL",
+        short_name: "Abaixo-Assinado",
+        start_url: window.location.href.split('#')[0],
+        scope: new URL('./', window.location.href).href,
+        display: "standalone",
+        background_color: "#f0f4f8",
+        theme_color: "#0f4c81",
+        icons: [
+          { src: criarPNG(192), sizes: "192x192", type: "image/png" },
+          { src: criarPNG(512), sizes: "512x512", type: "image/png" }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifestDinamico)], { type: 'application/manifest+json' });
+      const link = document.querySelector('link[rel="manifest"]');
+      if (link) link.href = URL.createObjectURL(blob);
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+  })();
+
   // Registro do Service Worker para PWA
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
     });
   }
 
@@ -443,9 +482,21 @@
       if (outcome === 'accepted') {
         promptInstalacaoAndroid = null;
       }
-    } else {
-      document.getElementById('modal-android').classList.add('ativo');
+      return;
     }
+
+    // Se abriu dentro do navegador interno do WhatsApp, tenta redirecionar direto para o Chrome
+    const ua = navigator.userAgent || '';
+    const isAndroid = /Android/i.test(ua);
+    const isInApp = /FBAN|FBAV|Instagram|WhatsApp|wv\)/i.test(ua);
+
+    if (isAndroid && isInApp) {
+      const urlSemProtocolo = window.location.href.replace(/^https?:\/\//, '');
+      window.location.href = `intent://${urlSemProtocolo}#Intent;scheme=https;package=com.android.chrome;end`;
+      return;
+    }
+
+    document.getElementById('modal-android').classList.add('ativo');
   }
 
   function abrirModalApple() {
