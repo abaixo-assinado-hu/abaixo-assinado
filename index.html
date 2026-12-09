@@ -190,9 +190,11 @@
     btn.textContent = 'Registrando assinatura...';
     feedback.style.display = 'none';
 
-    const { error } = await db
-      .from('assinaturas')
-      .insert([{ nome, profissao, turno }]);
+    const { error } = await db.rpc('registrar_assinatura', {
+      p_nome: nome,
+      p_profissao: profissao,
+      p_turno: turno
+    });
 
     if (error) {
       feedback.className = 'mensagem erro';
