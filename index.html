@@ -243,7 +243,7 @@
     .sucesso { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
     .erro { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
 
-    /* Modal de instruções iOS / Android */
+    /* Modais (iOS / Android / Edital PNCP) */
     .modal-fundo {
       display: none;
       position: fixed;
@@ -259,7 +259,7 @@
     }
     .modal-caixa {
       background: #ffffff;
-      max-width: 440px;
+      max-width: 460px;
       width: 100%;
       border-radius: 12px;
       padding: 24px;
@@ -279,17 +279,31 @@
       margin-bottom: 10px;
       font-size: 14px;
     }
-    .btn-fechar-modal {
+    .btn-acao-modal {
       width: 100%;
-      margin-top: 12px;
+      margin-top: 8px;
       padding: 12px;
-      background: #0f4c81;
-      color: #fff;
       border: none;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14px;
       cursor: pointer;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn-primario-modal {
+      background: #0f4c81;
+      color: #fff;
+    }
+    .btn-copiar-modal {
+      background: #e6f0fa;
+      color: #0f4c81;
+      border: 1px solid #b6d4fe;
+    }
+    .btn-fechar-modal {
+      background: #f1f5f9;
+      color: #475569;
     }
   </style>
 </head>
@@ -363,7 +377,7 @@
         <button type="button" id="btn-toggle-texto" class="btn-secundario btn-expandir" onclick="alternarTexto()">
           ▼ Ler texto completo
         </button>
-        <a href="https://pncp.gov.br/app/editais/78640489000153/2025/1359" target="_blank" rel="noopener noreferrer" class="btn-secundario btn-edital">
+        <a href="https://pncp.gov.br/app/editais/78640489000153/2025/1359" onclick="gerenciarCliqueEdital(event)" target="_blank" rel="noopener noreferrer" class="btn-secundario btn-edital">
           📄 Ver Contratação (Edital Público) ↗
         </a>
       </div>
@@ -406,11 +420,11 @@
     <div class="passo-ios"><strong>1.</strong> Caso tenha aberto pelo WhatsApp, toque no ícone do <strong>Safari</strong> (bússola no canto inferior direito) para abrir no navegador oficial.</div>
     <div class="passo-ios"><strong>2.</strong> Na barra inferior do Safari, toque no botão <strong>Compartilhar</strong> (quadrado com uma seta apontando para cima ⬆️).</div>
     <div class="passo-ios"><strong>3.</strong> Role as opções para baixo e toque em <strong>"Adicionar à Tela de Início"</strong> (➕) e depois em <strong>"Adicionar"</strong>.</div>
-    <button type="button" class="btn-fechar-modal" onclick="fecharModais()">Entendi</button>
+    <button type="button" class="btn-acao-modal btn-primario-modal" onclick="fecharModais()">Entendi</button>
   </div>
 </div>
 
-<!-- Modal Dica Android (caso o prompt automático não esteja disponível) -->
+<!-- Modal Dica Android -->
 <div id="modal-android" class="modal-fundo" onclick="if(event.target===this) fecharModais()">
   <div class="modal-caixa">
     <h3>🤖 Instalar no Android</h3>
@@ -418,11 +432,55 @@
     <div class="passo-ios"><strong>1.</strong> Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito da tela.</div>
     <div class="passo-ios"><strong>2.</strong> Se estiver no WhatsApp, toque primeiro em <strong>"Abrir no Chrome"</strong>.</div>
     <div class="passo-ios"><strong>3.</strong> No Chrome, toque nos <strong>3 pontinhos (⋮)</strong> e selecione <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.</div>
-    <button type="button" class="btn-fechar-modal" onclick="fecharModais()">Entendi</button>
+    <button type="button" class="btn-acao-modal btn-primario-modal" onclick="fecharModais()">Entendi</button>
+  </div>
+</div>
+
+<!-- Modal Edital PNCP no Celular -->
+<div id="modal-edital" class="modal-fundo" onclick="if(event.target===this) fecharModais()">
+  <div class="modal-caixa">
+    <h3>📄 Contratação Pública (PNCP)</h3>
+    <div class="passo-ios">
+      <strong>Identificação oficial no Portal Nacional de Contratações Públicas:</strong><br>
+      Edital nº <strong>1359/2025</strong> – UEL / HU<br>
+      ID PNCP: <code>78640489000153-1-001359/2025</code>
+    </div>
+    <p style="font-size: 13px; color: #475569; margin: 10px 0 14px;">
+      ⚠️ <strong>Aviso importante:</strong> O portal oficial do governo (<em>pncp.gov.br</em>) apresenta instabilidade em telas de celular. Para ler ou baixar os anexos, recomendamos abrir no <strong>navegador externo</strong> ativando a opção <strong>"Para computador"</strong> no menu do navegador.
+    </p>
+    <a href="https://pncp.gov.br/app/editais/78640489000153/2025/1359" target="_blank" rel="noopener noreferrer" class="btn-acao-modal btn-primario-modal">
+      🌐 Tentar abrir no Navegador Externo ↗
+    </a>
+    <button type="button" id="btn-copiar-link-edital" class="btn-acao-modal btn-copiar-modal" onclick="copiarLinkEdital()">
+      📋 Copiar link do Edital (PNCP)
+    </button>
+    <button type="button" class="btn-acao-modal btn-fechar-modal" onclick="fecharModais()">Fechar</button>
   </div>
 </div>
 
 <script>
+  const URL_EDITAL_PNCP = 'https://pncp.gov.br/app/editais/78640489000153/2025/1359';
+
+  function gerenciarCliqueEdital(e) {
+    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+    if (isMobile) {
+      e.preventDefault();
+      document.getElementById('modal-edital').classList.add('ativo');
+    }
+  }
+
+  function copiarLinkEdital() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(URL_EDITAL_PNCP).then(() => {
+        const btn = document.getElementById('btn-copiar-link-edital');
+        btn.textContent = '✅ Link copiado!';
+        setTimeout(() => { btn.textContent = '📋 Copiar link do Edital (PNCP)'; }, 2500);
+      });
+    } else {
+      prompt('Copie o link abaixo para abrir no computador:', URL_EDITAL_PNCP);
+    }
+  }
+
   // Gera ícones PNG dinamicamente para o Chrome Android aceitar a instalação nativa com 1 clique
   (function gerarManifestComPNG() {
     const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
@@ -485,7 +543,6 @@
       return;
     }
 
-    // Se abriu dentro do navegador interno do WhatsApp, tenta redirecionar direto para o Chrome
     const ua = navigator.userAgent || '';
     const isAndroid = /Android/i.test(ua);
     const isInApp = /FBAN|FBAV|Instagram|WhatsApp|wv\)/i.test(ua);
@@ -506,6 +563,7 @@
   function fecharModais() {
     document.getElementById('modal-apple').classList.remove('ativo');
     document.getElementById('modal-android').classList.remove('ativo');
+    document.getElementById('modal-edital').classList.remove('ativo');
   }
 
   const SUPABASE_URL = 'https://oshhdhlsyauyhkggriic.supabase.co';
