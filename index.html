@@ -16,7 +16,7 @@
       line-height: 1.6;
     }
     .container {
-      max-width: 720px;
+      max-width: 880px;
       margin: 20px auto;
       background: #ffffff;
       border-radius: 12px;
@@ -26,12 +26,12 @@
     .header {
       background: #0f4c81;
       color: #ffffff;
-      padding: 28px 24px;
+      padding: 28px 32px;
       text-align: center;
     }
     .header h1 {
       margin: 0 0 8px;
-      font-size: 22px;
+      font-size: 23px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
@@ -61,11 +61,11 @@
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
-    .conteudo { padding: 24px; }
+    .conteudo { padding: 28px 32px; }
     .texto-peticao {
       background: #f8fafc;
       border-left: 4px solid #0f4c81;
-      padding: 18px 20px;
+      padding: 20px 24px;
       border-radius: 0 8px 8px 0;
       margin-bottom: 24px;
       font-size: 15px;
@@ -74,9 +74,9 @@
     .texto-peticao h2 {
       margin-top: 0;
       margin-bottom: 10px;
-      font-size: 15px;
+      font-size: 16px;
       color: #0f4c81;
-      line-height: 1.4;
+      line-height: 1.45;
     }
     .texto-peticao p {
       margin: 0 0 12px;
@@ -111,13 +111,13 @@
     .acoes-peticao {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       margin-top: 14px;
     }
     .btn-secundario {
       flex: 1;
-      min-width: 200px;
-      padding: 10px 14px;
+      min-width: 220px;
+      padding: 11px 16px;
       font-size: 14px;
       font-weight: 600;
       border-radius: 6px;
@@ -249,7 +249,7 @@
         <button type="button" id="btn-toggle-texto" class="btn-secundario btn-expandir" onclick="alternarTexto()">
           ▼ Ler texto completo
         </button>
-        <a href="https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=92676905901492025" target="_blank" rel="noopener noreferrer" class="btn-secundario btn-edital">
+        <a href="https://pncp.gov.br/app/editais/78640489000153/2025/1359" target="_blank" rel="noopener noreferrer" class="btn-secundario btn-edital">
           📄 Ver Contratação (Edital Público) ↗
         </a>
       </div>
@@ -262,15 +262,15 @@
       <label for="profissao">Profissão / Cargo ou Vínculo com o HU *</label>
       <input type="text" id="profissao" required placeholder="Ex: Técnico(a) de Enfermagem, Enfermeiro(a), Médico(a), Paciente, Acompanhante...">
 
-      <label for="turno">Turno de Trabalho (se servidor/trabalhador) *</label>
+      <label for="turno">Turno de Trabalho *</label>
       <select id="turno" required>
-        <option value="" disabled selected>Selecione uma opção</option>
-        <option value="Manhã">Manhã</option>
-        <option value="Tarde">Tarde</option>
-        <option value="Noite / Plantão Noturno">Noite / Plantão Noturno</option>
-        <option value="Comercial / Administrativo">Comercial / Administrativo</option>
-        <option value="Plantonista (12x36 / 24h)">Plantonista (12x36 / 24h)</option>
-        <option value="Paciente / Acompanhante / Usuário">Não se aplica (Paciente / Acompanhante / Usuário)</option>
+        <option value="" disabled selected>Selecione o turno</option>
+        <option value="Administrativo (8 horas)">Administrativo (8 horas)</option>
+        <option value="Diurno (6 horas)">Diurno (6 horas)</option>
+        <option value="Vespertino (6 horas)">Vespertino (6 horas)</option>
+        <option value="Plantão diurno (12 horas)">Plantão diurno (12 horas)</option>
+        <option value="Plantão noturno (12 horas)">Plantão noturno (12 horas)</option>
+        <option value="Outro(s)">Outro(s)</option>
       </select>
 
       <button type="submit" id="btn-enviar">Assinar Abaixo-Assinado</button>
