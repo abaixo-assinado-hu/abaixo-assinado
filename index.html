@@ -217,7 +217,7 @@
       if (error.code === '23505') {
         feedback.textContent = 'Este nome já consta na lista de assinaturas!';
       } else {
-        feedback.textContent = 'Não foi possível registrar agora. Tente novamente em instantes.';
+        feedback.textContent = 'Erro (' + (error.code || '') + '): ' + error.message;
       }
       feedback.style.display = 'block';
     } else {
