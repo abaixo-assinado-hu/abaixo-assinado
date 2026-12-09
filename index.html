@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Abaixo-Assinado dos Profissionais do Hospital</title>
+  <title>Abaixo-Assinado – Qualidade das Refeições no HU/UEL</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     * { box-sizing: border-box; }
@@ -13,10 +13,10 @@
       color: #1e293b;
       margin: 0;
       padding: 16px;
-      line-height: 1.5;
+      line-height: 1.6;
     }
     .container {
-      max-width: 640px;
+      max-width: 720px;
       margin: 20px auto;
       background: #ffffff;
       border-radius: 12px;
@@ -29,8 +29,18 @@
       padding: 28px 24px;
       text-align: center;
     }
-    .header h1 { margin: 0 0 8px; font-size: 22px; }
-    .header p { margin: 0; opacity: 0.9; font-size: 14px; }
+    .header h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .header p {
+      margin: 0;
+      opacity: 0.95;
+      font-size: 15px;
+      font-weight: 500;
+    }
     .contador-box {
       background: #e6f0fa;
       border-bottom: 1px solid #cbd5e1;
@@ -38,7 +48,7 @@
       text-align: center;
     }
     .contador-numero {
-      font-size: 32px;
+      font-size: 34px;
       font-weight: 800;
       color: #0f4c81;
       display: block;
@@ -55,13 +65,87 @@
     .texto-peticao {
       background: #f8fafc;
       border-left: 4px solid #0f4c81;
-      padding: 16px;
+      padding: 18px 20px;
       border-radius: 0 8px 8px 0;
       margin-bottom: 24px;
       font-size: 15px;
-      color: #334155;
+      color: #1e293b;
     }
-    .texto-peticao h2 { margin-top: 0; font-size: 17px; color: #0f4c81; }
+    .texto-peticao h2 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 15px;
+      color: #0f4c81;
+      line-height: 1.4;
+    }
+    .texto-peticao p {
+      margin: 0 0 12px;
+    }
+    .resumo-3-linhas {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 14px !important;
+    }
+    .texto-expandido {
+      display: none;
+    }
+    .texto-expandido.aberto {
+      display: block;
+    }
+    .texto-peticao ol {
+      margin: 8px 0 16px 20px;
+      padding: 0;
+    }
+    .texto-peticao li {
+      margin-bottom: 6px;
+    }
+    .destaque-peticao {
+      font-weight: 700;
+      color: #0f4c81;
+      text-align: center;
+      margin: 16px 0 !important;
+      font-size: 15px;
+    }
+    .acoes-peticao {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn-secundario {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-expandir {
+      background: #e6f0fa;
+      color: #0f4c81;
+      border: 1px solid #b6d4fe;
+    }
+    .btn-expandir:hover {
+      background: #d0e3f7;
+    }
+    .btn-edital {
+      background: #ffffff;
+      color: #0f4c81;
+      border: 1px solid #0f4c81;
+    }
+    .btn-edital:hover {
+      background: #f1f5f9;
+    }
     label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
     input, select {
       width: 100%;
@@ -77,20 +161,20 @@
       border-color: #0f4c81;
       box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.15);
     }
-    button {
+    button[type="submit"] {
       width: 100%;
       background: #0f4c81;
       color: #fff;
       border: none;
-      padding: 14px;
+      padding: 15px;
       font-size: 16px;
       font-weight: 700;
       border-radius: 8px;
       cursor: pointer;
       transition: background 0.2s;
     }
-    button:hover { background: #0a355c; }
-    button:disabled { background: #94a3b8; cursor: not-allowed; }
+    button[type="submit"]:hover { background: #0a355c; }
+    button[type="submit"]:disabled { background: #94a3b8; cursor: not-allowed; }
     .aviso-privacidade {
       font-size: 12px;
       color: #64748b;
@@ -113,8 +197,8 @@
 
 <div class="container">
   <div class="header">
-    <h1>Abaixo-Assinado Institucional</h1>
-    <p>Manifestação dos Trabalhadores do Hospital</p>
+    <h1>Abaixo-Assinado</h1>
+    <p>Pela melhoria urgente da qualidade das refeições fornecidas pelo Hospital Universitário de Londrina – HU/UEL</p>
   </div>
 
   <div class="contador-box">
@@ -124,25 +208,69 @@
 
   <div class="conteudo">
     <div class="texto-peticao">
-      <h2>À Ouvidoria e Direção do Hospital</h2>
-      <p>Nós, profissionais abaixo-assinados, atuantes nos diversos setores e turnos desta instituição hospitalar, vimos por meio deste documento manifestar nossa solicitação formal para análise e providências cabíveis junto à Ouvidoria.</p>
+      <h2>À Superintendência do Hospital Universitário da Universidade Estadual de Londrina – HU/UEL<br>
+      À Direção Administrativa e à Ouvidoria do HU/UEL</h2>
+
+      <p id="paragrafo-inicial" class="resumo-3-linhas">Nós, abaixo-assinados, usuários, pacientes, acompanhantes, servidores e cidadãos que utilizam ou acompanham os serviços do Hospital Universitário de Londrina, manifestamos nossa insatisfação e preocupação com a qualidade das refeições atualmente fornecidas nesta instituição.</p>
+
+      <div id="conteudo-completo" class="texto-expandido">
+        <p>As refeições oferecidas no ambiente hospitalar são fundamentais para a saúde, recuperação, bem-estar e dignidade dos pacientes, além de serem importantes para os acompanhantes e trabalhadores que dependem desse serviço diariamente.</p>
+
+        <p>Entretanto, temos recebido e constatado reclamações recorrentes relacionadas à qualidade dos alimentos fornecidos, incluindo problemas de sabor, preparo, apresentação, variedade e qualidade geral das refeições.</p>
+
+        <p>Consideramos inaceitável que um serviço de alimentação hospitalar não atenda adequadamente às expectativas de qualidade, higiene, segurança alimentar e valor nutricional que devem ser exigidos de uma instituição pública de saúde.</p>
+
+        <p>Considerando que existe contratação de empresa especializada para o fornecimento das refeições, entendemos que é responsabilidade da Administração do Hospital fiscalizar rigorosamente a execução contratual e garantir que os usuários recebam alimentação adequada.</p>
+
+        <p><strong>Diante dessa situação, REIVINDICAMOS:</strong></p>
+        <ol>
+          <li>A realização imediata de uma avaliação técnica da qualidade das refeições atualmente fornecidas.</li>
+          <li>A fiscalização rigorosa da empresa responsável pelo fornecimento da alimentação.</li>
+          <li>A verificação do cumprimento integral do contrato, do edital e do Termo de Referência.</li>
+          <li>A avaliação dos cardápios, da qualidade dos ingredientes, do preparo, da temperatura, da apresentação e do valor nutricional dos alimentos.</li>
+          <li>A realização de pesquisa de satisfação com pacientes, acompanhantes e trabalhadores do hospital.</li>
+          <li>A adoção de medidas corretivas imediatas para solucionar os problemas identificados.</li>
+          <li>A apresentação de um relatório sobre as providências adotadas pela Administração do HU.</li>
+          <li>Caso sejam constatadas irregularidades ou descumprimento contratual, a aplicação das medidas administrativas e contratuais cabíveis.</li>
+        </ol>
+
+        <p class="destaque-peticao">NOSSA REIVINDICAÇÃO É POR RESPEITO, QUALIDADE E DIGNIDADE.</p>
+
+        <p>A alimentação hospitalar não pode ser tratada como um simples fornecimento de refeições. Trata-se de um serviço essencial, diretamente relacionado à saúde e à recuperação dos pacientes.</p>
+
+        <p>Não estamos reivindicando privilégios, mas sim alimentação de qualidade, preparada adequadamente e compatível com as exigências de um hospital público.</p>
+
+        <p>Solicitamos que este abaixo-assinado seja formalmente recebido, protocolado e encaminhado aos setores responsáveis, com resposta oficial sobre as providências que serão adotadas.</p>
+
+        <p style="margin-bottom: 0; font-size: 14px; color: #475569;"><strong>Londrina – PR, 2026.</strong><br>Os usuários e trabalhadores do Hospital Universitário de Londrina – HU/UEL.</p>
+      </div>
+
+      <div class="acoes-peticao">
+        <button type="button" id="btn-toggle-texto" class="btn-secundario btn-expandir" onclick="alternarTexto()">
+          ▼ Ler texto completo
+        </button>
+        <a href="https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=92676905901492025" target="_blank" rel="noopener noreferrer" class="btn-secundario btn-edital">
+          📄 Ver Contratação (Edital Público) ↗
+        </a>
+      </div>
     </div>
 
     <form id="form-assinatura">
       <label for="nome">Nome Completo *</label>
       <input type="text" id="nome" required placeholder="Digite seu nome completo sem abreviações">
 
-      <label for="profissao">Profissão / Cargo *</label>
-      <input type="text" id="profissao" required placeholder="Ex: Enfermeiro(a), Técnico(a) de Enfermagem, Médico(a)...">
+      <label for="profissao">Profissão / Cargo ou Vínculo com o HU *</label>
+      <input type="text" id="profissao" required placeholder="Ex: Técnico(a) de Enfermagem, Enfermeiro(a), Médico(a), Paciente, Acompanhante...">
 
-      <label for="turno">Turno de Trabalho *</label>
+      <label for="turno">Turno de Trabalho (se servidor/trabalhador) *</label>
       <select id="turno" required>
-        <option value="" disabled selected>Selecione o seu turno</option>
+        <option value="" disabled selected>Selecione uma opção</option>
         <option value="Manhã">Manhã</option>
         <option value="Tarde">Tarde</option>
         <option value="Noite / Plantão Noturno">Noite / Plantão Noturno</option>
         <option value="Comercial / Administrativo">Comercial / Administrativo</option>
         <option value="Plantonista (12x36 / 24h)">Plantonista (12x36 / 24h)</option>
+        <option value="Paciente / Acompanhante / Usuário">Não se aplica (Paciente / Acompanhante / Usuário)</option>
       </select>
 
       <button type="submit" id="btn-enviar">Assinar Abaixo-Assinado</button>
@@ -151,7 +279,7 @@
     <div id="feedback" class="mensagem"></div>
 
     <p class="aviso-privacidade">
-      🔒 <strong>Sigilo garantido:</strong> Seu nome não ficará visível publicamente nesta página. Apenas o contador geral é exibido e a lista oficial será encaminhada exclusivamente à Ouvidoria.
+      🔒 <strong>Sigilo garantido:</strong> Seu nome não ficará visível publicamente nesta página. Apenas o contador geral é exibido e a lista oficial será encaminhada exclusivamente aos órgãos competentes do HU/UEL.
     </p>
   </div>
 </div>
@@ -160,6 +288,23 @@
   const SUPABASE_URL = 'https://oshhdhlsyauyhkggriic.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_EV1FMt-5Ke73DMtOoEumGQ_vHSm7A1Q';
   const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  function alternarTexto() {
+    const paragrafo = document.getElementById('paragrafo-inicial');
+    const completo = document.getElementById('conteudo-completo');
+    const btn = document.getElementById('btn-toggle-texto');
+    const estaAberto = completo.classList.contains('aberto');
+
+    if (estaAberto) {
+      completo.classList.remove('aberto');
+      paragrafo.classList.add('resumo-3-linhas');
+      btn.textContent = '▼ Ler texto completo';
+    } else {
+      completo.classList.add('aberto');
+      paragrafo.classList.remove('resumo-3-linhas');
+      btn.textContent = '▲ Recolher texto';
+    }
+  }
 
   async function atualizarContador() {
     const { data, error } = await db.rpc('contar_assinaturas');
